@@ -25,6 +25,11 @@ export type ToggleProps = {
      */
     onIsOnChange?: (isOn: boolean) => void;
     /**
+     * A worklet callback that runs synchronously on the UI thread when the toggle changes.
+     * Must be marked with the `'worklet'` directive.
+     */
+    onIsOnChangeSync?: (isOn: boolean) => void;
+    /**
      * Custom content for the toggle label. Use multiple `Text` views where
      * the first represents the title and the second represents the subtitle.
      */
