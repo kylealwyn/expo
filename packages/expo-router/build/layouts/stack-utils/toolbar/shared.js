@@ -2,6 +2,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.extractXcassetName = extractXcassetName;
 exports.extractIconRenderingMode = extractIconRenderingMode;
+exports.allChildrenArePrimitive = allChildrenArePrimitive;
+exports.convertChildrenToString = convertChildrenToString;
 exports.convertStackHeaderSharedPropsToRNSharedHeaderItem = convertStackHeaderSharedPropsToRNSharedHeaderItem;
 const react_1 = require("react");
 const toolbar_primitives_1 = require("./toolbar-primitives");
@@ -27,11 +29,17 @@ function extractIconRenderingMode(props) {
     }
     return undefined;
 }
+function allChildrenArePrimitive(children) {
+    const childrenArray = react_1.Children.toArray(children);
+    return (childrenArray.filter((child) => typeof child === 'string' || typeof child === 'number')
+        .length == childrenArray.length);
+}
+function convertChildrenToString(children) {
+    return react_1.Children.toArray(children).map(String).join('');
+}
 function convertStackHeaderSharedPropsToRNSharedHeaderItem(props, isBottomPlacement = false) {
     const { children, style, separateBackground, icon, ...rest } = props;
-    const stringChildren = react_1.Children.toArray(children)
-        .filter((child) => typeof child === 'string')
-        .join('');
+    const stringChildren = convertChildrenToString(children);
     const label = (0, children_1.getFirstChildOfType)(children, toolbar_primitives_1.StackToolbarLabel);
     const iconPropConvertedToIcon = props.icon
         ? typeof props.icon === 'string'

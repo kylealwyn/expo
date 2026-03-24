@@ -3,6 +3,7 @@ import React, { useMemo } from 'react';
 import { StyleSheet, type StyleProp, type TextStyle } from 'react-native';
 
 import { useCompositionOption } from '../../../fork/native-stack/composition-options';
+import { allChildrenArePrimitive, convertChildrenToString } from '../toolbar/shared';
 import { convertFontWeightToStringFontWeight } from '../../../utils/style';
 
 export type StackScreenTitleProps = {
@@ -141,7 +142,7 @@ export function appendStackScreenTitlePropsToOptions(
 
   let titleOptions: NativeStackNavigationOptions = props.asChild
     ? { headerTitle: () => <>{props.children}</> }
-    : { title: props.children as string | undefined };
+    : { title: convertChildrenToString(props.children) };
 
   if (props.asChild && typeof props.children === 'string') {
     if (__DEV__) {
@@ -151,13 +152,12 @@ export function appendStackScreenTitlePropsToOptions(
     }
     titleOptions = {};
   }
-  if (!props.asChild && props.children != null && typeof props.children !== 'string') {
-    if (__DEV__) {
+  if (__DEV__) {
+    if (!props.asChild && props.children != null && !allChildrenArePrimitive(props.children)) {
       console.warn(
         'Stack.Screen.Title: Component passed to Stack.Screen.Title without `asChild` enabled. In order to render a custom component as the title, set `asChild` to true.'
       );
     }
-    titleOptions = {};
   }
 
   return {
